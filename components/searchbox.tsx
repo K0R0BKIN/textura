@@ -7,6 +7,7 @@ import {
 } from '@algolia/autocomplete-core';
 import { SearchIcon } from 'lucide-react';
 import type { Route } from 'next';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   createContext,
@@ -187,27 +188,29 @@ function SearchBoxItem({ item, className, ...props }: SearchBoxItemProps) {
   return (
     <li
       data-slot="searchbox-item"
-      className={cn(
-        'rounded-lg px-3 py-2 text-sm select-none',
-        'aria-selected:bg-accent',
-        className,
-      )}
+      className={cn('rounded-lg aria-selected:bg-accent', className)}
       {...props}
     >
-      <div className="flex items-center gap-2">
-        <span>{item.headword}</span>
-        {item.display.pronunciation && (
-          <span className="text-muted-foreground">
-            {item.display.pronunciation}
-          </span>
-        )}
-      </div>
-
-      {item.display.meaning && (
-        <div className="truncate text-sm text-muted-foreground">
-          {item.display.meaning}
+      <Link
+        href={item.url as Route}
+        tabIndex={-1}
+        className="block rounded-lg px-3 py-2 text-sm"
+      >
+        <div className="flex items-center gap-2">
+          <span>{item.headword}</span>
+          {item.display.pronunciation && (
+            <span className="text-muted-foreground">
+              {item.display.pronunciation}
+            </span>
+          )}
         </div>
-      )}
+
+        {item.display.meaning && (
+          <div className="truncate text-sm text-muted-foreground">
+            {item.display.meaning}
+          </div>
+        )}
+      </Link>
     </li>
   );
 }
