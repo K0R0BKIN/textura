@@ -10,6 +10,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group';
+import type { Language } from '@/lib/dictionary/languages';
 
 function useSearchBox() {
   const router = useRouter();
@@ -32,7 +33,9 @@ function useSearchBox() {
 
     if (!hasQuery) return;
 
-    router.push(`/dictionary/en-us/${encodeURIComponent(trimmedQuery)}`);
+    const language: Language = 'en';
+
+    router.push(`/dictionary/${language}/${encodeURIComponent(trimmedQuery)}`);
   }
 
   return { inputRef, query, setQuery, hasQuery, handleSubmit };

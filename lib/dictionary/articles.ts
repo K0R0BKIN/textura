@@ -1,12 +1,13 @@
 import 'server-only';
 
+import type { Language } from './languages';
 import { ArticleSchema, type Article } from './schemas';
 
 const baseUrl = process.env.DICTIONARY_API_URL!;
 
 export async function getArticle(
   word: string,
-  language: string,
+  language: Language,
 ): Promise<Article | null> {
   const response = await fetch(
     `${baseUrl}/articles/${encodeURIComponent(language)}/${encodeURIComponent(word)}`,
