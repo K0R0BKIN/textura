@@ -5,6 +5,8 @@ import { getArticle } from '@/lib/dictionary/articles';
 import { LanguageSchema } from '@/lib/dictionary/languages';
 import { Article } from './article';
 
+export const instant = false;
+
 type Props = PageProps<'/dictionary/[language]/[word]'>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
